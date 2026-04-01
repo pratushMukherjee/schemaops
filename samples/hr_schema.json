@@ -1,0 +1,55 @@
+{
+  "tables": [
+    {
+      "tableName": "employees",
+      "schemaName": "dbo",
+      "columns": [
+        { "name": "id", "dataType": "INT", "isNullable": false, "isIdentity": true, "isPrimaryKey": true },
+        { "name": "employee_id", "dataType": "VARCHAR(50)", "isNullable": false },
+        { "name": "first_name", "dataType": "NVARCHAR(100)", "isNullable": false },
+        { "name": "last_name", "dataType": "NVARCHAR(100)", "isNullable": false },
+        { "name": "email", "dataType": "NVARCHAR(255)", "isNullable": false },
+        { "name": "department_id", "dataType": "INT", "isNullable": false },
+        { "name": "salary", "dataType": "DECIMAL(10,2)", "isNullable": false },
+        { "name": "hire_date", "dataType": "DATE", "isNullable": false },
+        { "name": "is_active", "dataType": "BIT", "isNullable": false, "defaultValue": "1" }
+      ],
+      "primaryKeys": ["id"],
+      "foreignKeys": [
+        { "columnName": "department_id", "referencesTable": "departments", "referencesColumn": "id" }
+      ],
+      "indexes": ["department_id", "email"]
+    },
+    {
+      "tableName": "departments",
+      "schemaName": "dbo",
+      "columns": [
+        { "name": "id", "dataType": "INT", "isNullable": false, "isIdentity": true, "isPrimaryKey": true },
+        { "name": "name", "dataType": "NVARCHAR(100)", "isNullable": false },
+        { "name": "code", "dataType": "VARCHAR(10)", "isNullable": false },
+        { "name": "manager_id", "dataType": "INT", "isNullable": true }
+      ],
+      "primaryKeys": ["id"],
+      "foreignKeys": [],
+      "indexes": ["code"]
+    },
+    {
+      "tableName": "payroll",
+      "schemaName": "dbo",
+      "columns": [
+        { "name": "id", "dataType": "INT", "isNullable": false, "isIdentity": true, "isPrimaryKey": true },
+        { "name": "employee_id", "dataType": "INT", "isNullable": false },
+        { "name": "pay_period", "dataType": "DATE", "isNullable": false },
+        { "name": "gross_amount", "dataType": "DECIMAL(12,2)", "isNullable": false },
+        { "name": "net_amount", "dataType": "DECIMAL(12,2)", "isNullable": false },
+        { "name": "tax_withheld", "dataType": "DECIMAL(10,2)", "isNullable": false },
+        { "name": "processed_at", "dataType": "DATETIME", "isNullable": true }
+      ],
+      "primaryKeys": ["id"],
+      "foreignKeys": [
+        { "columnName": "employee_id", "referencesTable": "employees", "referencesColumn": "id" }
+      ],
+      "indexes": ["employee_id", "pay_period"]
+    }
+  ]
+}

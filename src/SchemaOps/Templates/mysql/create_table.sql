@@ -1,0 +1,8 @@
+-- MySQL CREATE TABLE Template
+-- Usage: Replace {{TABLE}}, {{COLUMNS}}, {{CONSTRAINTS}}, {{INDEXES}}
+
+CREATE TABLE `{{TABLE}}` (
+    {{COLUMNS}}
+    {{CONSTRAINTS}}
+    {{INDEXES}}
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
